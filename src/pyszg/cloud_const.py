@@ -5,6 +5,10 @@ and are required for cloud API communication. They are not user secrets.
 """
 
 API_BASE = "https://prod.iot.subzero.com"
+# The API gateway rejects (HTTP 403, empty body) requests whose User-Agent
+# isn't the Owner's App's Dart HTTP client. Python-urllib's default UA started
+# getting 403s in December 2026. Send the same UA the app does.
+APP_USER_AGENT = "Dart/3.5 (dart:io)"
 SUBSCRIPTION_KEY = "e88bf0b60baf441583f822fa9ba9c895"
 
 B2C_TENANT = "SubZeroB2CPrd.onmicrosoft.com"

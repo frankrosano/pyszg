@@ -16,7 +16,7 @@ from typing import Any, Callable
 import websockets
 
 from .cloud_auth import TokenStore, _decode_jwt_claims
-from .cloud_const import API_BASE, SUBSCRIPTION_KEY
+from .cloud_const import API_BASE, APP_USER_AGENT, SUBSCRIPTION_KEY
 from .exceptions import (
     SZGConnectionError,
     SZGTimeoutError,
@@ -143,6 +143,7 @@ class SZGCloudSignalR:
         headers = {
             "Authorization": f"Bearer {tokens.id_token}",
             "Ocp-Apim-Subscription-Key": SUBSCRIPTION_KEY,
+            "User-Agent": APP_USER_AGENT,
             "Content-Type": "application/json",
             "Userid": uid,
         }

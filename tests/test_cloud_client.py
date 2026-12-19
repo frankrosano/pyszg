@@ -153,3 +153,15 @@ def test_send_command_includes_req_id(mock_urlopen):
     assert body["pload"]["cmd"] == "open_cloud_async"
     assert "req_id" in body
     assert len(body["req_id"]) > 0  # uuid4
+
+
+@patch("pyszg.cloud_client.urllib.request.urlopen")
+def test_request_sends_app_user_agent(mock_urlopen):
+    # The API gateway 403s requests without the Owner's App's Dart UA.
+    from pyszg.cloud_const import APP_USER_AGENT
+
+    mock_urlopen.return_value = _ok_response({"devices": []})
+    _client().get_devices()
+    req = mock_urlopen.call_args[0][0]
+    assert req.get_header("User-agent") == APP_USER_AGENT
+    assert APP_USER_AGENT.startswith("Dart/")

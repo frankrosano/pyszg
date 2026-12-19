@@ -13,7 +13,7 @@ from typing import Any
 
 from .appliance import Appliance, ModuleGeneration
 from .cloud_auth import TokenSet, TokenStore
-from .cloud_const import API_BASE, SUBSCRIPTION_KEY
+from .cloud_const import API_BASE, APP_USER_AGENT, SUBSCRIPTION_KEY
 from .exceptions import (
     SZGConnectionError,
     SZGTimeoutError,
@@ -116,6 +116,7 @@ class SZGCloudClient:
         headers = {
             "Authorization": f"Bearer {tokens.id_token}",
             "Ocp-Apim-Subscription-Key": SUBSCRIPTION_KEY,
+            "User-Agent": APP_USER_AGENT,
             "Content-Type": "application/json",
             "Userid": tokens.user_id,
         }
