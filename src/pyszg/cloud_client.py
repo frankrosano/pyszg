@@ -13,7 +13,7 @@ from typing import Any
 
 from .appliance import Appliance, ModuleGeneration
 from .cloud_auth import TokenSet, TokenStore
-from .cloud_const import API_BASE, SUBSCRIPTION_KEY
+from .cloud_const import API_BASE, SUBSCRIPTION_KEY, USER_AGENT
 from .exceptions import (
     SZGConnectionError,
     SZGTimeoutError,
@@ -118,6 +118,7 @@ class SZGCloudClient:
             "Ocp-Apim-Subscription-Key": SUBSCRIPTION_KEY,
             "Content-Type": "application/json",
             "Userid": tokens.user_id,
+            "User-Agent": USER_AGENT,
         }
 
         body = json.dumps(data).encode() if data else None

@@ -153,3 +153,15 @@ def test_send_command_includes_req_id(mock_urlopen):
     assert body["pload"]["cmd"] == "open_cloud_async"
     assert "req_id" in body
     assert len(body["req_id"]) > 0  # uuid4
+
+
+@patch("pyszg.cloud_client.urllib.request.urlopen")
+def test_request_sends_dart_user_agent(mock_urlopen):
+    """The prod backend 403s any User-Agent not starting with "Dart/" (2026-12)."""
+    from pyszg.cloud_const import USER_AGENT
+
+    mock_urlopen.return_value = _ok_response({"devices": []})
+    _client().get_devices()
+    sent_request = mock_urlopen.call_args.args[0]
+    assert sent_request.get_header("User-agent") == USER_AGENT
+    assert USER_AGENT.startswith("Dart/")

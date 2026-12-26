@@ -15,3 +15,8 @@ REDIRECT_URI = "msauth.com.subzero.group.owners.app://auth"
 AUTHORIZE_URL = f"https://{B2C_HOST}/{B2C_TENANT}/{B2C_POLICY}/oauth2/v2.0/authorize"
 TOKEN_URL = f"https://{B2C_HOST}/{B2C_TENANT}/{B2C_POLICY}/oauth2/v2.0/token"
 SCOPES = "openid offline_access"
+# Since ~2026-12-24 the prod API backend rejects (empty HTTP 403) any request
+# whose User-Agent doesn't start with "Dart/". This is dart:io's default UA, which
+# the official Flutter app sends (Owner's App 4.7.2 is built on Dart 3.13).
+# Update it alongside new app releases.
+USER_AGENT = "Dart/3.13 (dart:io)"

@@ -16,7 +16,7 @@ from typing import Any, Callable
 import websockets
 
 from .cloud_auth import TokenStore, _decode_jwt_claims
-from .cloud_const import API_BASE, SUBSCRIPTION_KEY
+from .cloud_const import API_BASE, SUBSCRIPTION_KEY, USER_AGENT
 from .exceptions import (
     SZGConnectionError,
     SZGTimeoutError,
@@ -145,6 +145,7 @@ class SZGCloudSignalR:
             "Ocp-Apim-Subscription-Key": SUBSCRIPTION_KEY,
             "Content-Type": "application/json",
             "Userid": uid,
+            "User-Agent": USER_AGENT,
         }
         body = json.dumps(data).encode() if data else None
         req = urllib.request.Request(url, data=body, headers=headers, method=method)
@@ -306,6 +307,7 @@ class SZGCloudSignalR:
             async with websockets.connect(
                 ws_url,
                 ssl=ssl_context,
+                user_agent_header=USER_AGENT,
                 ping_interval=20,
                 ping_timeout=10,
             ) as ws:

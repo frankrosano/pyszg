@@ -87,3 +87,24 @@ def test_parse_handles_malformed_arguments():
     # Empty arguments.
     empty = {"type": 1, "target": "ConnectedApplianceMessage", "arguments": []}
     assert _parse_signalr_message(empty) is None
+
+
+# --- User-Agent ----------------------------------------------------------
+
+def test_api_request_sends_dart_user_agent():
+    """Negotiate is 403'd by the prod backend without a "Dart/" User-Agent."""
+    from unittest.mock import MagicMock, patch
+
+    from pyszg import SZGCloudAuth, SZGCloudSignalR, TokenSet, TokenStore
+    from pyszg.cloud_const import USER_AGENT
+
+    tokens = TokenSet(id_token="h.eyJzdWIiOiJ4In0=.s", refresh_token="rt",
+                      user_id="User-1", expires_at=2_000_000_000)
+    signalr = SZGCloudSignalR(TokenStore(tokens, SZGCloudAuth()))
+    resp = MagicMock()
+    resp.read.return_value = b'{"url": "https://x", "accessToken": "t"}'
+    with patch("pyszg.cloud_signalr.urllib.request.urlopen", return_value=resp) as mock_urlopen:
+        signalr._negotiate()
+    sent_request = mock_urlopen.call_args.args[0]
+    assert sent_request.get_header("User-agent") == USER_AGENT
+    assert sent_request.get_header("Userid") == "user-1"
